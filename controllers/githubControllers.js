@@ -36,11 +36,12 @@ const analyzeProfile = async (req, res) => {
         res.status(201).json(profile);
 
     } catch (error) {
+    console.error("FULL ERROR:", error);
 
-        res.status(500).json({
-            message: error.message
-        });
-    }
+    res.status(500).json({
+        message: error.message
+    });
+ }
 };
 
 const getAllProfiles =

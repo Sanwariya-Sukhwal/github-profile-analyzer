@@ -3,30 +3,24 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
+const githubRoutes = require("./routes/githubRoutes");
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-const githubRoutes =
-require("./routes/githubRoutes");
+// Routes
+app.use("/api/github", githubRoutes);
 
-app.use(
-    "/api/github",
-    githubRoutes
-);
-
+// Home Route
 app.get("/", (req, res) => {
-    res.send(
-        "GitHub Profile Analyzer API Running"
-    );
+  res.send("GitHub Profile Analyzer API Running");
 });
 
-const PORT =
-process.env.PORT || 8080;
+// Server
+const PORT = process.env.PORT || 8080;
 
 app.listen(PORT, () => {
-    console.log(
-        `Server Running On Port ${PORT}`
-    );
+  console.log(`Server Running On Port ${PORT}`);
 });
