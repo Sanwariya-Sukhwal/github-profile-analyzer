@@ -8,6 +8,22 @@ This application fetches public GitHub profile information using a GitHub userna
 
 ---
 
+## Live Demo
+
+Live API URL:
+
+https://github-profile-analyzer-0r3f.onrender.com
+
+---
+
+## Repository
+
+GitHub Repository:
+
+https://github.com/Sanwariya-Sukhwal/github-profile-analyzer
+
+---
+
 ## Features
 
 * Fetch GitHub user profile using GitHub REST API
@@ -29,6 +45,8 @@ This application fetches public GitHub profile information using a GitHub userna
 * Axios
 * dotenv
 * Nodemon
+* Render
+* Aiven Cloud MySQL
 
 ---
 
@@ -41,7 +59,7 @@ github-profile-analyzer/
 │   └── db.js
 │
 ├── controllers/
-│   └── githubControllers.js
+│   └── githubController.js
 │
 ├── models/
 │   └── profileModel.js
@@ -93,7 +111,7 @@ CREATE TABLE github_profiles(
 ### Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Sanwariya-Sukhwal/github-profile-analyzer.git
 cd github-profile-analyzer
 ```
 
@@ -110,10 +128,11 @@ Create a `.env` file in the project root.
 ```env
 PORT=8080
 
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=github_analyzer
+DB_HOST=your_database_host
+DB_PORT=your_database_port
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+DB_NAME=your_database_name
 ```
 
 ### Run Application
@@ -127,6 +146,16 @@ Server will start on:
 ```text
 http://localhost:8080
 ```
+
+---
+
+## Deployment
+
+The application is deployed on Render and uses Aiven Cloud MySQL Database.
+
+Live URL:
+
+https://github-profile-analyzer-0r3f.onrender.com
 
 ---
 
@@ -152,11 +181,11 @@ POST /api/github/analyze/octocat
 {
   "username": "octocat",
   "name": "The Octocat",
-  "followers": 22846,
+  "followers": 22847,
   "following": 9,
   "public_repos": 8,
   "public_gists": 8,
-  "github_score": 45708,
+  "github_score": 45710,
   "profile_url": "https://github.com/octocat"
 }
 ```
@@ -207,19 +236,19 @@ Use Postman or Thunder Client.
 ### Analyze Profile
 
 ```http
-POST http://localhost:8080/api/github/analyze/octocat
+POST https://github-profile-analyzer-0r3f.onrender.com/api/github/analyze/octocat
 ```
 
 ### Get All Profiles
 
 ```http
-GET http://localhost:8080/api/github/profiles
+GET https://github-profile-analyzer-0r3f.onrender.com/api/github/profiles
 ```
 
 ### Get Profile By ID
 
 ```http
-GET http://localhost:8080/api/github/profiles/1
+GET https://github-profile-analyzer-0r3f.onrender.com/api/github/profiles/1
 ```
 
 ---
@@ -235,3 +264,4 @@ GET http://localhost:8080/api/github/profiles/1
 * Docker Support
 
 ---
+
